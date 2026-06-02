@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Game 24</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="light red"></div>
+<div class="light blue"></div>
+<div class="light yellow"></div>
+
+<!-- SETTINGS -->
+<button id="gearBtn" onclick="toggleSettings()">⚙</button>
+
+<div id="settingsPanel" class="settings">
+  <h2>Settings</h2>
+  <input id="username" placeholder="Enter username" />
+  <button onclick="saveUser()">Save</button>
+</div>
+
+<!-- HEADER -->
+<div id="header">
+
+  <div class="timerWrap">
+    <svg class="circle" width="140" height="140">
+      <circle class="bg" cx="70" cy="70" r="60"></circle>
+      <circle class="progress" cx="70" cy="70" r="60"></circle>
+    </svg>
+    <div id="timerText">60</div>
+  </div>
+
+  <div id="welcome">
+    Welcome, <span id="userNameDisplay"></span>!
+  </div>
+
+  <div id="stats">
+    <div id="streakBox">🔥 Streak: 0</div>
+    <div id="scoreBox">🏆 Score: 0</div>
+  </div>
+
+</div>
+
+  <div id="stats"></div>
+
+</div>
+
+<!-- HOME -->
+<div id="homeScreen" class="screen active">
+  <div class="card">
+
+    <h1 class="title">GAME 24</h1>
+
+    <button onclick="startGame('easy')">Easy</button>
+    <button onclick="startGame('medium')">Medium</button>
+    <button onclick="startGame('hard')">Hard</button>
+
+    <hr style="margin:15px 0; opacity:0.2;">
+
+    <button onclick="setMode('speed')">⚡ Speed Mode</button>
+    <button onclick="setMode('competitive')">🏆 Competitive Mode</button>
+
+  </div>
+</div>
+
+<!-- GAME -->
+<div id="gameScreen" class="screen">
+  <div class="card">
+
+    <h1>24</h1>
+
+    <div id="numbers"></div>
+
+    <input id="answerInput" placeholder="Use ALL numbers to make 24" />
+
+    <button onclick="checkAnswer()">Check</button>
+    <button onclick="skip()">Skip</button>
+    <button onclick="backHome()">Back</button>
+
+    <div id="solution"></div>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
